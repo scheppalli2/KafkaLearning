@@ -58,7 +58,7 @@ public final class WebServer {
       throws IOException {
     if (!Files.isRegularFile(file)) {
       byte[] missing = (file + " was not found.").getBytes(StandardCharsets.UTF_8);
-      exchange.sendResponseHeaders(500, missing.length);
+      exchange.sendResponseHeaders(404, missing.length);
       exchange.getResponseBody().write(missing);
       exchange.close();
       return;
