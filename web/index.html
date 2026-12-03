@@ -12,13 +12,16 @@
       <h1>List</h1>
       <p class="hint">Type something, then add or remove it.</p>
       <form @submit.prevent="addItem">
-        <input
-          ref="itemInput"
-          v-model="draft"
-          type="text"
-          placeholder="Add an item"
-          aria-label="New item"
-        />
+        <div class="item-field">
+          <input
+            ref="itemInput"
+            v-model="draft"
+            type="text"
+            placeholder="Add an item"
+            aria-label="New item"
+          />
+          <p class="length">Length of Item : {{ draft.length }} (including spaces)</p>
+        </div>
         <button type="submit" :disabled="!draft.trim()">Add</button>
       </form>
       <p class="empty" v-if="items.length === 0">No items yet.</p>
@@ -32,15 +35,14 @@
         <h2>Singleton</h2>
         <p class="hint">Show keeps the same object. Refresh replaces it.</p>
         <div class="actions">
-          <button type="button" @click="loadSingleton('/api/singleton', 'GET')">
-            Show
-          </button>
           <button
+            v-for="action in singletonActions"
+            :key="action.method"
             type="button"
-            class="refresh"
-            @click="loadSingleton('/api/singleton/refresh', 'POST')"
+            :class="action.class"
+            @click="loadSingleton(action.url, action.method)"
           >
-            Refresh
+            {{ action.label }}
           </button>
         </div>
         <p class="name" v-if="singletonId">{{ singletonId }}</p>
@@ -58,6 +60,15 @@
           const items = ref([]);
           const singletonId = ref("");
           const error = ref("");
+          const singletonActions = [
+            { label: "Show", url: "/api/singleton", method: "GET" },
+            {
+              label: "Refresh",
+              url: "/api/singleton/refresh",
+              method: "POST",
+              class: "refresh",
+            },
+          ];
           let nextId = 1;
 
           function addItem() {
@@ -88,6 +99,7 @@
             items,
             singletonId,
             error,
+            singletonActions,
             addItem,
             removeItem,
             loadSingleton,
