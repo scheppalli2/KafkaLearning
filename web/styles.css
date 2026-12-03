@@ -1,0 +1,117 @@
+:root {
+  color-scheme: light;
+  --ink: #1f2430;
+  --muted: #5c6570;
+  --line: #c9c2b4;
+  --paper: #fff;
+  --green: #1f4d3a;
+  --clay: #8a341c;
+  --clay-soft: #f3e4df;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #f4f1ea;
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: start center;
+}
+
+main {
+  width: min(32rem, calc(100% - 2rem));
+  margin: 3rem 0;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+}
+
+.hint,
+.empty {
+  color: var(--muted);
+}
+
+.hint {
+  margin: 0 0 1.25rem;
+}
+
+.empty {
+  margin-top: 1.25rem;
+}
+
+form,
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input,
+li,
+.name {
+  border-radius: 0.5rem;
+  padding: 0.7rem 0.8rem;
+  background: var(--paper);
+}
+
+input {
+  flex: 1;
+  border: 1px solid var(--line);
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.7rem 0.95rem;
+  font: inherit;
+  cursor: pointer;
+  background: var(--green);
+  color: var(--paper);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+ul {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+li button {
+  background: var(--clay-soft);
+  color: var(--clay);
+}
+
+.singleton {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #ddd6c8;
+}
+
+.refresh {
+  background: var(--clay);
+}
+
+.name {
+  margin-top: 1rem;
+  font-family: ui-monospace, monospace;
+}
+
+.error {
+  color: var(--clay);
+}

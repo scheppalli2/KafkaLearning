@@ -1,0 +1,32 @@
+{
+  "folders": [
+    {
+      "name": "JavaPrep",
+      "path": "/Users/sureshcheppalli/eclipse-workspace/JavaPrep"
+    },
+    {
+      "name": "scrabblebot-java",
+      "path": "/Users/sureshcheppalli/Projects/scrabblebot-bot/java"
+    },
+    {
+      "name": "JavaWork",
+      "path": "/Users/sureshcheppalli/Documents/JavaWork"
+    }
+  ],
+  "settings": {
+    "java.jdt.ls.java.home": "/Users/sureshcheppalli/.local/jdks/jdk-21.0.13.1+2/Contents/Home",
+    "java.configuration.runtimes": [
+      {
+        "name": "JavaSE-21",
+        "path": "/Users/sureshcheppalli/.local/jdks/jdk-21.0.13.1+2/Contents/Home",
+        "default": true
+      }
+    ],
+    "maven.executable.path": "/Users/sureshcheppalli/.local/maven/apache-maven-3.9.9/bin/mvn"
+  },
+  "extensions": {
+    "recommendations": [
+      "vscjava.vscode-java-pack"
+    ]
+  }
+}

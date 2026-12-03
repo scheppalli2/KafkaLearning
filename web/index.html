@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Add and remove</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  </head>
+  <body>
+    <main id="app">
+      <h1>List</h1>
+      <p class="hint">Type something, then add or remove it.</p>
+      <form @submit.prevent="addItem">
+        <input
+          ref="itemInput"
+          v-model="draft"
+          type="text"
+          placeholder="Add an item"
+          aria-label="New item"
+        />
+        <button type="submit" :disabled="!draft.trim()">Add</button>
+      </form>
+      <p class="empty" v-if="items.length === 0">No items yet.</p>
+      <ul v-else>
+        <li v-for="item in items" :key="item.id">
+          <span>{{ item.text }}</span>
+          <button type="button" @click="removeItem(item.id)">Remove</button>
+        </li>
+      </ul>
+      <section class="singleton">
+        <h2>Singleton</h2>
+        <p class="hint">Show keeps the same object. Refresh replaces it.</p>
+        <div class="actions">
+          <button type="button" @click="loadSingleton('/api/singleton', 'GET')">
+            Show
+          </button>
+          <button
+            type="button"
+            class="refresh"
+            @click="loadSingleton('/api/singleton/refresh', 'POST')"
+          >
+            Refresh
+          </button>
+        </div>
+        <p class="name" v-if="singletonId">{{ singletonId }}</p>
+        <p class="empty" v-else>Click Show to load the singleton name.</p>
+        <p class="error" v-if="error">{{ error }}</p>
+      </section>
+    </main>
+    <script>
+      const { createApp, nextTick, ref } = Vue;
+
+      createApp({
+        setup() {
+          const draft = ref("");
+          const itemInput = ref(null);
+          const items = ref([]);
+          const singletonId = ref("");
+          const error = ref("");
+          let nextId = 1;
+
+          function addItem() {
+            const text = draft.value.trim();
+            if (!text) return;
+            items.value.push({ id: nextId++, text });
+            draft.value = "";
+            nextTick(() => itemInput.value?.focus());
+          }
+
+          function removeItem(id) {
+            items.value = items.value.filter((item) => item.id !== id);
+          }
+
+          async function loadSingleton(url, method) {
+            error.value = "";
+            const response = await fetch(url, { method });
+            if (!response.ok) {
+              error.value = "Could not load the singleton.";
+              return;
+            }
+            singletonId.value = (await response.json()).id;
+          }
+
+          return {
+            draft,
+            itemInput,
+            items,
+            singletonId,
+            error,
+            addItem,
+            removeItem,
+            loadSingleton,
+          };
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>
