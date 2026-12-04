@@ -137,3 +137,8 @@ li button {
 .error {
   color: var(--clay);
 }
+
+.project-line {
+  margin-top: 2rem;
+  font-weight: 600;
+}

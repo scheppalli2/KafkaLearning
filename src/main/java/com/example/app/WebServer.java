@@ -9,16 +9,15 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Serves the Vue page and the singleton endpoints at http://BacktoJava2027. */
+/** Serves the Vue page and the singleton endpoints on port 8765. */
 public final class WebServer {
-  private static final String HOST = "BacktoJava2027";
-  private static final int PORT = 80;
+  private static final int PORT = 8765;
 
   public static void main(String[] args) throws IOException {
     HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", PORT), 0);
     server.createContext("/", WebServer::handle);
     server.start();
-    System.out.println("http://" + HOST);
+    System.out.println("http://127.0.0.1:" + PORT + "/");
   }
 
   private static void handle(HttpExchange exchange) throws IOException {

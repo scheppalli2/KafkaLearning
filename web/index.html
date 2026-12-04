@@ -49,6 +49,10 @@
         <p class="empty" v-else>Click Show to load the singleton name.</p>
         <p class="error" v-if="error">{{ error }}</p>
       </section>
+      <p class="project-line" v-if="projectMessage">
+        This is my First SB Project - {{ projectMessage }}
+      </p>
+      <p class="project-line" v-if="flowHeader">X-Flow: {{ flowHeader }}</p>
     </main>
     <script>
       const { createApp, nextTick, ref } = Vue;
@@ -60,6 +64,8 @@
           const items = ref([]);
           const singletonId = ref("");
           const error = ref("");
+          const projectMessage = ref("");
+          const flowHeader = ref("");
           const singletonActions = [
             { label: "Show", url: "/api/singleton", method: "GET" },
             {
@@ -77,6 +83,30 @@
             items.value.push({ id: nextId++, text });
             draft.value = "";
             nextTick(() => itemInput.value?.focus());
+            sendThroughServices(text);
+          }
+
+          async function sendThroughServices(text) {
+            error.value = "";
+            try {
+            const first = await fetch("http://127.0.0.1:8081/value", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "X-Flow": "index.html",
+              },
+              body: JSON.stringify({ text }),
+            });
+            if (!first.ok) {
+              error.value = "Could not reach the first service.";
+              return;
+            }
+            const firstBody = await first.json();
+            projectMessage.value = firstBody.message;
+            flowHeader.value = firstBody.flow;
+            } catch {
+              error.value = "Could not reach the services.";
+            }
           }
 
           function removeItem(id) {
@@ -99,6 +129,8 @@
             items,
             singletonId,
             error,
+            projectMessage,
+            flowHeader,
             singletonActions,
             addItem,
             removeItem,
